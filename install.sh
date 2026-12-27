@@ -52,7 +52,7 @@ prompt_user "HOSTNAMES" "localhost" "Hostname(s) separated by space (without htt
 prompt_user "SOURCEPASS" "hackme" "Source and relay password" "str" || exit 1
 prompt_user "ADMINPASS" "hackme" "Admin password" "str" || exit 1
 prompt_user "LOCATED" "Earth" "Server location (visible on admin pages)" "str" || exit 1
-prompt_user "ADMINMAIL" "root@localhost" "Admin email (for Let's Encrypt)" "email" || exit 1
+prompt_required "ADMINMAIL" "Admin email (for Let's Encrypt)" "email" || exit 1
 prompt_user "PORT" "80" "Port number (1-65535)" "num" || exit 1
 
 # Validate port number
