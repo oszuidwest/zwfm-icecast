@@ -48,12 +48,12 @@ EOF
 echo -e "${GREEN}⎎ Icecast 2 Installation and Configuration${NC}\n"
 
 # Prompt user for input
-prompt_user "HOSTNAMES" "localhost" "Hostname(s) separated by space (without http:// or www)" "str"
-prompt_user "SOURCEPASS" "hackme" "Source and relay password" "str"
-prompt_user "ADMINPASS" "hackme" "Admin password" "str"
-prompt_user "LOCATED" "Earth" "Server location (visible on admin pages)" "str"
-prompt_user "ADMINMAIL" "root@localhost" "Admin email (for Let's Encrypt)" "email"
-prompt_user "PORT" "80" "Port number (1-65535)" "num"
+prompt_user "HOSTNAMES" "localhost" "Hostname(s) separated by space (without http:// or www)" "str" || exit 1
+prompt_user "SOURCEPASS" "hackme" "Source and relay password" "str" || exit 1
+prompt_user "ADMINPASS" "hackme" "Admin password" "str" || exit 1
+prompt_user "LOCATED" "Earth" "Server location (visible on admin pages)" "str" || exit 1
+prompt_user "ADMINMAIL" "root@localhost" "Admin email (for Let's Encrypt)" "email" || exit 1
+prompt_user "PORT" "80" "Port number (1-65535)" "num" || exit 1
 
 # Validate port number
 if [ "$PORT" -lt 1 ] || [ "$PORT" -gt 65535 ]; then
@@ -61,9 +61,9 @@ if [ "$PORT" -lt 1 ] || [ "$PORT" -gt 65535 ]; then
   exit 1
 fi
 
-prompt_user "SSL" "n" "Enable Let's Encrypt SSL? (y/n)" "y/n"
-prompt_user "TIMEZONE" "Europe/Amsterdam" "Server timezone" "str"
-prompt_user "DO_UPDATES" "y" "Perform OS updates? (y/n)" "y/n"
+prompt_user "SSL" "n" "Enable Let's Encrypt SSL? (y/n)" "y/n" || exit 1
+prompt_user "TIMEZONE" "Europe/Amsterdam" "Server timezone" "str" || exit 1
+prompt_user "DO_UPDATES" "y" "Perform OS updates? (y/n)" "y/n" || exit 1
 
 # Determine if SSL should be enabled (requires port 80 for Let's Encrypt HTTP-01)
 SSL_ENABLED=false
@@ -91,7 +91,7 @@ for domain in "${HOSTNAMES_ARRAY[@]}"; do
   if ! getent hosts "$domain" >/dev/null 2>&1; then
     echo -e "${YELLOW}Warning: Hostname '$domain' does not resolve to an IP address.${NC}"
     echo -e "${YELLOW}This may cause issues, especially with Let's Encrypt SSL certificate acquisition.${NC}"
-    prompt_user "CONTINUE_ANYWAY" "n" "Continue anyway? (y/n)" "y/n"
+    prompt_user "CONTINUE_ANYWAY" "n" "Continue anyway? (y/n)" "y/n" || exit 1
     if [ "$CONTINUE_ANYWAY" != "y" ]; then
       echo -e "${RED}Installation aborted by user.${NC}"
       exit 1
